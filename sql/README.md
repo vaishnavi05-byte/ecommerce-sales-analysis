@@ -36,3 +36,8 @@ To explore the included reports, use the committed export directly; a new raw im
 Open [23_create_dashboard_view.sql](23_create_dashboard_view.sql), then [the committed CSV](../data/processed/dashboard_orders.csv). Its 96,478 unique delivered orders include 96,470 delivery-eligible orders, 6,534 late orders and eight missing actual dates. The rate is **6,534 / 96,470 = 6.77%**, not late orders divided by every delivered row. Merchandise sales exclude freight and total **13,221,498.11 source monetary units**.
 
 [Build fingerprint](../docs/build-validation.json) and [329 saved native DAX comparisons](../docs/native-validation.json) connect the SQL export to the five-page Power BI report. These checks do not re-execute the raw MySQL import. See [interview walkthrough](../docs/interview-walkthrough.md), [architecture](../docs/architecture.md) and [field dictionary](../docs/data-dictionary.md).
+
+
+## SQL-first implementation
+
+[Read the executable SQL analysis guide](../docs/sql-first-analysis.md) for the new marts, contracts, fixture-based MySQL workflow and preserved dashboard behavior.

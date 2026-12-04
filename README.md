@@ -12,6 +12,10 @@
 
 **Verified on Windows and Linux:** [GitHub Actions passed](https://github.com/vaishnavi05-byte/ecommerce-sales-analysis/actions/runs/45723282094) for the functional release `9f1e51d`. The workflow rebuilds the source and checks saved native evidence; it does not launch Power BI Desktop.
 
+## SQL analysis implementation
+
+The project includes an independently executable SQL analysis layer, with source-to-mart contracts and a MySQL integration workflow. **All Python remains present and counted.** [SQL implementation, execution steps and evidence](docs/sql-first-analysis.md).
+
 ## Project guide
 
 [Data volume](#approximate-data-volume) · [Architecture](#data-architecture) · [Repository structure](#repository-structure) · [Data dictionary](docs/data-dictionary.md) · [Reproduce](#reproduce-and-verify) · [Gallery](#gallery)
