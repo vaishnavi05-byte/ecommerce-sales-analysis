@@ -115,14 +115,21 @@ The Power BI model has one flattened `Orders` table and three disconnected contr
 ```text
 ecommerce-sales-analysis/             # branch: main
 ├── README.md
-├── sql/                              # 23 numbered MySQL scripts
+├── sql/                              # 29 numbered MySQL scripts + test loader
 │   ├── 01_create_database.sql
 │   ├── 02_create_raw_orders.sql
 │   ├── 03_orders_quality_checks.sql
 │   ├── 04_create_orders_view.sql
 │   ├── 14_create_item_sales_views.sql # aggregate items before joining orders
 │   ├── 20_create_product_category_view.sql
-│   └── 23_create_dashboard_view.sql   # delivered-order export contract
+│   ├── 23_create_dashboard_view.sql   # delivered-order export contract
+│   ├── 24_sql_order_mart.sql          # SQL-prepared native export contract
+│   ├── 25_sql_operations_marts.sql
+│   ├── 26_sql_delivery_diagnostics.sql
+│   ├── 27_sql_quality_contracts.sql
+│   ├── 28_sql_business_review.sql
+│   ├── 29_sql_snapshot_assertions.sql
+│   └── tests/load_snapshot.sql       # isolated MySQL fixture loader
 ├── data/
 │   ├── processed/
 │   │   ├── dashboard_orders.csv      # authoritative 96,478-order SQL export

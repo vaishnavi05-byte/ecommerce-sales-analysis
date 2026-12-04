@@ -1,6 +1,6 @@
 # SQL review guide — Olist sales and delivery analysis
 
-**Dialect:** MySQL 8+ · **Database:** `ecommerce_analysis` · **23 numbered scripts** · **Historical source:** 99,441 orders and 112,650 item rows · **Included dashboard:** 96,478 delivered orders.
+**Dialect:** MySQL 8+ · **Database:** `ecommerce_analysis` · **23 original source scripts + six SQL analysis scripts (24–29)** · **Historical source:** 99,441 orders and 112,650 item rows · **Included dashboard:** 96,478 delivered orders.
 
 ## Review by analytical skill
 
