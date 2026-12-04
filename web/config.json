@@ -1,0 +1,73 @@
+{
+  "kind": "olist",
+  "title": "Olist Operations",
+  "tagline": "Commerce & delivery",
+  "accent": "#b39af3",
+  "accentDark": "#7250b0",
+  "unit": "Value",
+  "sourceLabel": "Public Olist data",
+  "source": "Public Olist ecommerce dataset \u00b7 delivered orders only",
+  "period": "September 2016 \u2013 August 2018",
+  "rowLabel": "delivered orders",
+  "native": "Power BI",
+  "views": [
+    {
+      "id": "overview",
+      "title": "Commerce overview",
+      "description": "Follow merchandise sales, demand and destination-state performance."
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery watch",
+      "description": "Measure delivery reliability with an explicit eligible-order denominator."
+    },
+    {
+      "id": "states",
+      "title": "State explorer",
+      "description": "Compare merchandise value, basket size and sales share across Brazilian states."
+    },
+    {
+      "id": "orders",
+      "title": "Order explorer",
+      "description": "Investigate the delivered-order records behind the scorecards."
+    },
+    {
+      "id": "method",
+      "title": "About the analysis",
+      "description": "Metric definitions, source evidence and downloadable reports."
+    }
+  ],
+  "methodology": "The project aggregates order items before joining delivered orders to customer geography. This preserves order grain and prevents sales duplication. SQL queries and saved native DAX results reconcile the normalized export. The browser edition retains all 96,478 delivered orders.",
+  "scope": "Historical public data, September 2016\u2013August 2018. Incomplete boundary months are retained. Merchandise values use the source units; freight is excluded.",
+  "definitions": [
+    [
+      "Merchandise sales",
+      "Sum of order-item merchandise prices for delivered orders. Excludes freight. Value is expressed in the source dataset units."
+    ],
+    [
+      "Average order value",
+      "Merchandise sales divided by delivered orders in the current selection."
+    ],
+    [
+      "Late delivery rate",
+      "Orders delivered after their estimated date divided by eligible delivered orders. Eight orders without actual delivery timestamps are excluded from this denominator, but retained in sales."
+    ],
+    [
+      "Mean delivery days",
+      "Mean elapsed time from purchase to actual delivery among eligible orders, using the recorded seconds."
+    ]
+  ],
+  "repo": "https://github.com/vaishnavi05-byte/ecommerce-sales-analysis",
+  "branch": "main",
+  "download": "https://github.com/vaishnavi05-byte/ecommerce-sales-analysis/raw/refs/heads/main/powerbi/OlistOperationsStudio.pbix",
+  "otherProjects": [
+    {
+      "name": "Margin Atlas",
+      "url": "https://github.com/vaishnavi05-byte/margin-atlas-mysql"
+    },
+    {
+      "name": "Retail Customers",
+      "url": "https://github.com/vaishnavi05-byte/retail-customer-analytics-sql-python-excel"
+    }
+  ]
+}

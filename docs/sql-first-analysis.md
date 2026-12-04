@@ -1,6 +1,6 @@
 # SQL-first operations analysis
 
-The delivered-order snapshot now has a complete executable SQL analysis and dashboard-preparation path. Python remains available for independent validation and report authoring, and all Python files remain counted in the repository language statistics.
+The delivered-order snapshot now has a complete executable SQL analysis and dashboard-preparation path. Python supports independent validation and report authoring.
 
 ## Execute
 
