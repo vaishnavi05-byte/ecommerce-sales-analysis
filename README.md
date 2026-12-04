@@ -1,6 +1,6 @@
 # Olist Operations Studio
 
-**[Interactive browser dashboard](docs/browser-dashboard.md)** · Filters, drill-down tables and CSV exports
+**[Open the interactive dashboard](https://olist-operations-studio.vercel.app/)** · Public browser demo · No sign-in required
 
 **SQL / MySQL · Python · Power BI / DAX · Excel**
 
