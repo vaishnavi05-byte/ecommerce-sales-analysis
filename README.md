@@ -1,5 +1,9 @@
 # Olist Operations Studio
 
+**SQL / MySQL · Python · Power BI / DAX · Excel**
+
+**Review the SQL:** [Query guide, business questions and execution order](sql/README.md) · [Interview walkthrough](docs/interview-walkthrough.md)
+
 **Five interactive native Power BI pages, 18 DAX measures and the original Excel dashboard, built from the project's audited MySQL order export.**
 
 [Download the native PBIX](powerbi/OlistOperationsStudio.pbix) · [Editable Power BI project](powerbi/OlistOperations.pbip) · [Dashboard guide](docs/dashboard-guide.md) · [Validation](docs/native-validation.json)
