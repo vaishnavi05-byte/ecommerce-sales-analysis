@@ -54,3 +54,17 @@ Category order counts may overlap because one order can
 contain products from multiple categories.
 Average order value excludes freight and is calculated
 at the order level.
+
+
+## Order-level dashboard export
+
+`dashboard_orders.csv` contains **96,478 delivered orders**, one row per `order_id`, produced by [sql/23_create_dashboard_view.sql](../../sql/23_create_dashboard_view.sql). Its purchase dates span 15 September 2016–29 August 2018. It includes 96,470 eligible delivery observations and eight missing actual dates. The original Excel dashboard and the native Power BI suite use this committed snapshot.
+
+For exact file row counts, all 11 field definitions, monetary units, eligibility and derived Power BI fields, read [the data dictionary](../../docs/data-dictionary.md). Read [architecture](../../docs/architecture.md) for joins and grain protection. Source fingerprints are recorded in [build validation](../../docs/build-validation.json).
+
+
+## Order-level dashboard export
+
+`dashboard_orders.csv` contains **96,478 delivered orders**, one row per `order_id`, produced by [sql/23_create_dashboard_view.sql](../../sql/23_create_dashboard_view.sql). Its purchase dates span 15 September 2016–29 August 2018. It includes 96,470 eligible delivery observations and eight missing actual dates. The original Excel dashboard and the native Power BI suite use this committed snapshot.
+
+For exact file row counts, all 11 field definitions, monetary units, eligibility and derived Power BI fields, read [the data dictionary](../../docs/data-dictionary.md). Read [architecture](../../docs/architecture.md) for joins and grain protection. Source fingerprints are recorded in [build validation](../../docs/build-validation.json).

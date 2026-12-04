@@ -8,6 +8,22 @@
 
 **Verified on Windows and Linux:** [GitHub Actions passed](https://github.com/vaishnavi05-byte/ecommerce-sales-analysis/actions/runs/45723282094) for the functional release `9f1e51d`. The workflow rebuilds the source and checks saved native evidence; it does not launch Power BI Desktop.
 
+## Project guide
+
+[Data volume](#approximate-data-volume) · [Architecture](#data-architecture) · [Repository structure](#repository-structure) · [Data dictionary](docs/data-dictionary.md) · [Reproduce](#reproduce-and-verify) · [Gallery](#gallery)
+
+## Business purpose and tools
+
+This project helps an e-commerce operations analyst compare delivered-order sales, destination-state demand, delivery delays and basket sizes, then inspect the orders behind each result.
+
+| Layer | Tools and responsibility |
+|---|---|
+| Source and database | Public Olist CSVs, MySQL quality checks and analytical views |
+| Preparation | SQL order-level export; Python standard-library typing and reconciliation |
+| BI and calculations | Power Query, native Power BI and 18 DAX measures |
+| Excel companion | Original PivotTables, PivotCharts and slicers |
+| Verification | Saved native DAX evidence and GitHub Actions on Windows / Linux |
+
 ## Explore the dashboards
 
 The original single Excel dashboard has been complemented by an original, five-page Power BI suite. Plum, lilac and mint colours, rounded chart panels, a persistent navigation rail and compact KPI cards keep the pages consistent.
@@ -47,6 +63,96 @@ The committed `data/processed/dashboard_orders.csv` is the authoritative SQL exp
 Late means the actual delivery **calendar date** was after the estimated calendar date. Delivery eligibility was calculated in SQL using required dates and valid sequences. Rates use eligible orders; the eight missing actual delivery dates remain visible and are excluded from delivery denominators. Elapsed days include fractional days. Boundary months are retained and may be incomplete; they are not presented as comparable growth periods.
 
 Merchandise sales exclude freight and are not profit. No cost or margin is invented. A target is an adjustable descriptive benchmark: `max(0, late orders − eligible orders × target rate)` is the order-equivalent gap, potentially fractional, not a predicted number of prevented delays or achieved savings.
+
+## Approximate data volume
+
+**Approximately 100K source orders and 113K item rows; the delivered-order dashboard contains approximately 96K orders.** Keep source counts and dashboard counts separate.
+
+| Dataset / analytical scope | Rows / count | Evidence and grain |
+|---|---:|---|
+| Original Olist source orders | 99,441 | Historical project validation; one source order, all statuses |
+| Original Olist source item rows | 112,650 | Historical project validation; one order-item row |
+| Committed `dashboard_orders.csv` | 96,478 | Recounted; one delivered order |
+| Derived `Orders.csv` | 96,478 | Recounted; same orders with typed/derived fields |
+| Items represented in delivered orders | 110,197 | Sum of `item_count`, not dashboard row count |
+| Delivery-eligible orders | 96,470 | Sum of `delivery_eligible` |
+| Orders missing actual delivery dates | 8 | Retained in sales; excluded from delivery denominators |
+| Destination states | 27 | Distinct `customer_state` values |
+
+The committed dashboard covers purchases from **15 September 2016 to 29 August 2018**. Its SQL-export CSV is approximately **7.99 MB**; the typed Power BI CSV is approximately **9.14 MB**, uncompressed decimal MB. These are two representations of the same delivered-order snapshot, not additional transactions. Original raw-table counts are historical validation figures; the raw files are not available here for a fresh recount.
+
+[Complete export inventory, field definitions and metric contracts](docs/data-dictionary.md)
+
+## Data architecture
+
+```mermaid
+flowchart LR
+  A["External Olist CSVs"] --> B["MySQL raw tables and quality checks"]
+  B --> C["Typed views and item totals per order"]
+  C --> D["Delivered-order dashboard view"]
+  C --> E["Monthly, state and category SQL exports"]
+  D --> F["Committed dashboard_orders.csv"]
+  F --> G["Original Excel Power Query and PivotCharts"]
+  F --> H["Python typed Orders.csv and audit fingerprint"]
+  H --> I["Power BI: 18 measures and 5 pages"]
+  I --> J["329 saved native DAX comparisons to SQL export"]
+```
+
+The raw-to-SQL steps describe the original project. Raw Kaggle files and a running MySQL database are not required to explore the included snapshots. The reproducible Power BI path starts from the committed SQL export; neither report queries a hosted live database.
+
+The Power BI model has one flattened `Orders` table and three disconnected controls (`Metric`, `Target`, `MinimumSample`). It has **no relationships**. [Full pipeline, original SQL joins and model decisions](docs/architecture.md).
+
+## Repository structure
+
+```text
+ecommerce-sales-analysis/             # branch: main
+├── README.md
+├── sql/                              # 23 numbered MySQL scripts
+│   ├── 01_create_database.sql
+│   ├── 02_create_raw_orders.sql
+│   ├── 03_orders_quality_checks.sql
+│   ├── 04_create_orders_view.sql
+│   ├── 14_create_item_sales_views.sql # aggregate items before joining orders
+│   ├── 20_create_product_category_view.sql
+│   └── 23_create_dashboard_view.sql   # delivered-order export contract
+├── data/
+│   ├── processed/
+│   │   ├── dashboard_orders.csv      # authoritative 96,478-order SQL export
+│   │   ├── monthly_delivery_performance.csv
+│   │   ├── state_delivery_performance.csv
+│   │   ├── overall_sales_performance.csv
+│   │   ├── category_sales_performance.csv
+│   │   ├── state_sales_performance.csv
+│   │   └── README.md
+│   └── powerbi/Orders.csv            # typed, derived copy for native Power BI
+├── dashboard/
+│   ├── Ecommerce_Analysis_Dashboard.xlsx  # original PivotCharts and slicers
+│   └── README.md
+├── powerbi/
+│   ├── OlistOperationsStudio.pbix    # current self-contained 5-page report
+│   ├── OlistOperations.pbip
+│   ├── OlistOperations.Report/       # native PBIR visuals and navigation
+│   └── OlistOperations.SemanticModel/# TMDL tables, Power Query and DAX
+├── scripts/
+│   ├── build_dashboards.py           # rebuild from the SQL export
+│   ├── configure_data_path.py
+│   ├── validate_native_source.py
+│   └── verify_native_results.py
+├── authoring/                        # committed report/visual templates
+├── tests/native_checks.dax
+├── docs/
+│   ├── architecture.md
+│   ├── data-dictionary.md
+│   ├── dashboard-guide.md
+│   ├── quality-assurance.md
+│   ├── build-validation.json
+│   ├── native-dax-results.json
+│   ├── native-validation.json
+│   └── images/                      # existing five-page dashboard gallery
+└── .github/workflows/validate.yml
+```
+
+Selected files are shown; the full numbered SQL sequence remains in `sql/`. Raw Olist source files are downloaded separately and are not bundled in this repository.
 
 ## Reproduce and verify
 
