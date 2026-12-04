@@ -10,9 +10,13 @@
   "view_counts": {
     "olist_sql_qa": 20
   },
-  "source_hashes": {
-    "olist_sql_export": "597d73ff114ca8e46d21e2d4dc74ed7bdf34bc8c2b4a93d5205c8fb90b471b49"
-  },
   "native_reports": "Existing PBIX, PBIR, TMDL, charts and exported CSVs preserved",
-  "project": "olist-studio"
+  "project": "olist-studio",
+  "fixture_line_endings_tested": [
+    "LF",
+    "CRLF"
+  ],
+  "local_fixture_sha256": {
+    "olist_sql_export": "597d73ff114ca8e46d21e2d4dc74ed7bdf34bc8c2b4a93d5205c8fb90b471b49"
+  }
 }

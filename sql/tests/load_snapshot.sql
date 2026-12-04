@@ -16,4 +16,7 @@ CREATE TABLE dashboard_orders (
 );
 LOAD DATA LOCAL INFILE 'fixture/dashboard_orders.csv' INTO TABLE dashboard_orders
 CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n' IGNORE 1 LINES;
+LINES TERMINATED BY '\n' IGNORE 1 LINES
+(order_id, purchase_date, purchase_year, purchase_month, customer_state,
+ order_count, item_count, merchandise_value, delivery_eligible, late_order, @seconds)
+SET eligible_delivery_seconds = TRIM(TRAILING '\r' FROM @seconds);

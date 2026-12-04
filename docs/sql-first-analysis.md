@@ -21,7 +21,7 @@ Select the MySQL database containing `dashboard_orders`, created by the original
 
 The **Execute SQL analytics** workflow loads `data/processed/dashboard_orders.csv` into an isolated MySQL 8.4 service using `sql/tests/load_snapshot.sql`, applies the new SQL, calls the assertions, and checks that a deliberate flag corruption fails and rolls back. Raw all-status source tables are not reimported. Its uploaded TSV artifact records actual MySQL query results.
 
-For a local fixture, create a new empty test database, copy the delivered-order CSV into a `fixture/` directory, enable LOCAL INFILE on the temporary test server/client, and run the test loader from that directory's parent. It creates a table named `dashboard_orders` in that empty database; it must not be used against the original schema where that name is already a view. CSV line endings must match the committed CRLF fixture.
+For a local fixture, create a new empty test database, copy the delivered-order CSV into a `fixture/` directory, enable LOCAL INFILE on the temporary test server/client, and run the test loader from that directory's parent. It creates a table named `dashboard_orders` in that empty database; it must not be used against the original schema where that name is already a view. The loader accepts both LF and CRLF CSV line endings.
 
 ## Verification and interpretation
 

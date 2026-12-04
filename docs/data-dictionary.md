@@ -17,7 +17,7 @@ Source: [Brazilian E-commerce Public Dataset by Olist](https://www.kaggle.com/da
 | Orders missing actual delivery dates | 8 | Retained in sales; excluded from delivery denominators |
 | Destination states | 27 | Distinct `customer_state` values |
 
-The committed dashboard covers purchases from **15 September 2016 to 29 August 2018**. Its SQL-export CSV is approximately **7.99 MB**; the typed Power BI CSV is approximately **9.14 MB**, uncompressed decimal MB. These are two representations of the same delivered-order snapshot, not additional transactions. Original raw-table counts are historical validation figures; the raw files are not available here for a fresh recount.
+The committed dashboard covers purchases from **15 September 2016 to 29 August 2018**. Its SQL-export CSV is approximately **7.9–8.0 MB**; the typed Power BI CSV is approximately **9.0–9.2 MB**, uncompressed decimal MB; byte sizes vary with LF/CRLF line endings. These are two representations of the same delivered-order snapshot, not additional transactions. Original raw-table counts are historical validation figures; the raw files are not available here for a fresh recount.
 
 ## Committed SQL exports
 
