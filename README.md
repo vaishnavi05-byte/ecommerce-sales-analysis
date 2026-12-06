@@ -2,6 +2,8 @@
 
 **[Open the interactive dashboard](https://olist-operations-studio.vercel.app/)** · Public browser demo · No sign-in required
 
+[Delivery change, stage and seller evidence](docs/decision-views.md)
+
 **SQL / MySQL · Python · Power BI / DAX · Excel**
 
 Analyze delivered-order sales, delivery reliability and destination-state demand using the public Olist dataset. This project brings together **29 SQL scripts**, Python validation, an interactive **five-page Power BI report** and an Excel dashboard with PivotTables, PivotCharts and slicers.

@@ -17,6 +17,11 @@
       "description": "Follow merchandise sales, demand and destination-state performance."
     },
     {
+      "id": "delivery-rca",
+      "title": "Delivery RCA",
+      "description": "Separate order volume and late-rate effects across two historical months."
+    },
+    {
       "id": "delivery",
       "title": "Delivery watch",
       "description": "Measure delivery reliability with an explicit eligible-order denominator."

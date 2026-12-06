@@ -93,4 +93,15 @@ def build():
 
 
 if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source-archive', type=Path, help='Rebuild supplemental Olist stage and seller diagnostics')
+    args = parser.parse_args()
     build()
+    if args.source_archive:
+        from build_delivery_diagnostics import build as build_diagnostics
+
+        diagnostics = build_diagnostics(args.source_archive)
+        (WEB / 'analysis-data.json').write_text(json.dumps(diagnostics, separators=(',', ':')) + '\n', encoding='utf-8')
+        print(f"Verified {len(diagnostics['stages']):,} stage groups and {len(diagnostics['sellers']):,} seller groups")
